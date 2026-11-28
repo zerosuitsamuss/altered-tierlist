@@ -46,10 +46,44 @@ body.streaming .pool-panel{top:12px}
 body.streaming #exitStream{bottom:8px;left:8px;right:auto}
 @media(min-width:900px){main{max-width:1800px;padding-inline:24px}}
 @media(max-width:899px){.workspace,body.streaming .workspace{grid-template-columns:minmax(0,1fr)}.pool-panel{position:static;max-height:none}.pool-panel .zone{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
+
+/* Mobile: keep the tray next to the ranking, even in portrait orientation. */
+#collapsePool{display:none}
+@media(max-width:899px){
+ main,body.streaming main{padding:10px}
+ .workspace,body.streaming .workspace{grid-template-columns:minmax(0,1fr) clamp(108px,34vw,230px);gap:6px}
+ .pool-panel{position:sticky;top:6px;max-height:calc(100dvh - 12px);padding:5px;border-radius:6px}
+ .pool-heading{position:sticky;top:-5px;z-index:2;background:#172235;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:3px;padding:4px 0}
+ .pool-heading h2,body.streaming #poolTitle{font-size:11px;grid-column:1;line-height:1.2}
+ #poolCount{font-size:10px;grid-column:1}
+ #collapsePool{display:block;grid-column:2;grid-row:1/3;min-height:36px;padding:0;font-size:23px}
+ .pool-panel .zone{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:2px}
+ .pool-panel .group h3{font-size:10px;padding:3px}
+ .pool-panel .hero span{min-height:25px;font-size:8px;line-height:1.1}
+ .pool-panel .group{padding:2px;margin-bottom:4px}
+ .rank{width:34px;font-size:15px}
+ .ranking-panel .zone{gap:3px;padding:3px}
+ .ranking-panel .hero{width:calc((100% - 3px)/2);max-width:76px;height:auto;min-height:0}
+ .ranking-panel .hero img{height:auto;aspect-ratio:3/4}
+ .ranking-panel .hero span{font-size:9px;min-height:27px}
+ .ranking-panel .tier{min-height:108px}
+ .ranking-heading{flex-wrap:wrap;gap:3px;font-size:12px}
+ .ranking-heading #status{font-size:10px;overflow-wrap:anywhere}
+ #poolDrop{font-size:10px;padding:7px 3px}
+ .workspace.tray-collapsed,body.streaming .workspace.tray-collapsed{grid-template-columns:minmax(0,1fr) 39px}
+ .tray-collapsed .pool-panel{padding:3px}
+ .tray-collapsed #pool,.tray-collapsed #poolDrop,.tray-collapsed #poolTitle,.tray-collapsed #poolCount{display:none}
+ .tray-collapsed .pool-heading{display:block;margin:0}
+ .tray-collapsed #collapsePool{width:100%}
+ .tray-collapsed .ranking-panel .hero{width:calc((100% - 6px)/3)}
+ #quick:not(:empty){position:fixed;bottom:0;left:0;right:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#172235;border-top:1px solid #53647b;z-index:30;box-shadow:0 -4px 16px #0006;max-height:40dvh;overflow:auto}
+ #quick button{min-height:44px;min-width:44px}
+ body:has(#quick:not(:empty)){padding-bottom:100px}
+}
 </style></head><body><main>
 <h1>Altered Hero Tier List</h1><p>Altered Fan Content · Drag a hero or select one and choose a tier.</p>
 <div class="toolbar"><button id="add">Add tier</button><button id="reset">Reset ranking</button><button id="stream" aria-pressed="false">Streamer mode</button><button id="export">Export JSON</button><button id="import">Import JSON</button><input id="upload" type="file" accept=".json,application/json" hidden><select id="filter" aria-label="Hero set filter"><option value="roc" selected>Through Roots of Corruption · 30</option><option value="all">All sets · 36</option></select></div>
-<button id="exitStream" hidden>Exit streamer mode · Esc</button><div class="workspace"><section class="ranking-panel"><div class="ranking-heading"><span>Ranking</span><p id="status" role="status"></p></div><div id="board"></div><div id="quick"></div></section><aside class="pool-panel" aria-label="Unranked heroes"><div class="pool-heading"><h2 id="poolTitle">Unranked heroes</h2><span id="poolCount"></span></div><div id="pool"></div><div id="poolDrop" tabindex="0">Drop here to unrank</div></aside></div><p id="images">Loading illustrations from Altered Core…</p><p id="source"><a href="https://cdn.alteredcore.org/explorer.php?dir=illustrations_hd" target="_blank" rel="noopener">Illustration source: Altered Core</a></p>
+<button id="exitStream" hidden>Exit streamer mode · Esc</button><div class="workspace"><section class="ranking-panel"><div class="ranking-heading"><span>Ranking</span><p id="status" role="status"></p></div><div id="board"></div><div id="quick"></div></section><aside class="pool-panel" aria-label="Unranked heroes"><div class="pool-heading"><h2 id="poolTitle">Unranked heroes</h2><span id="poolCount"></span><button id="collapsePool" aria-controls="pool poolDrop" aria-expanded="true" aria-label="Collapse hero tray">›</button></div><div id="pool"></div><div id="poolDrop" tabindex="0">Drop here to unrank</div></aside></div><p id="images">Loading illustrations from Altered Core…</p><p id="source"><a href="https://cdn.alteredcore.org/explorer.php?dir=illustrations_hd" target="_blank" rel="noopener">Illustration source: Altered Core</a></p>
 </main><script src="portraits.js?v=5"></script><script>
 const groups=[['Axiom','#ad8055','Sierra & Oddball|Subhash & Marmo|Treyst & Rossum|Isaree & Pebble|Della & Bolt|Wayfinder Sierra & Oddball'],['Bravos','#dc5252','Kojo & Booda|Atsadi & Surge|Basira & Kaizamon|Sol & Halua|Gretel & Rust|Squire Kojo & Blazing Booda'],['Lyra','#ed87bc','Nevenka & Blotch|Auraq & Kibble|Fen & Crowbar|Nadir & Bubbles|Yeong-gi & Ember|Zoe & Shift'],['Muna','#70b86b','Teija & Nauraa|Arjun & Spike|Rin & Orchid|Kauri & Puff|Turuun & Benih|Osric & Toot'],['Ordis','#578ee0','Sigismar & Wingspan|Gulrang & Tocsin|Waru & Mack|Zhen & Zephyr|Matz & Hive|Eyota & Echo'],['Yzmir','#a17add','Akesha & Taru|Afanas & Senka|Lindiwe & Maw|Moyo & Silk|Sam & Spook|Gray & Molted Maw']];
 const heroes=groups.flatMap(([f,c,n])=>n.split('|').map((name,i)=>({name,f,c,id:f+i,extra:i===5})));
@@ -61,10 +95,12 @@ try{const s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.tiers)&&
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function move(id,to){if(!heroes.some(h=>h.id===id))return;state.loc[id]=to;selected=null;save();render()}
 function zone(to){const z=document.createElement('div');z.className='zone';z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();move(e.dataTransfer.getData('text/plain'),to)};z.onclick=()=>{if(selected)move(selected,to)};return z}
-function card(h){const b=document.createElement('button');b.className='hero'+(selected===h.id?' selected':'');b.style.setProperty('--f',h.c);b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',h.id);b.onclick=e=>{e.stopPropagation();selected=selected===h.id?null:h.id;render()};const url=window.portraitUrls[h.id];if(url){const im=document.createElement('img');im.alt=h.name;im.referrerPolicy='no-referrer';im.onerror=()=>{im.title='CDN image failed to load';};im.src=url;b.append(im)}const label=document.createElement('span');label.textContent=h.name;b.append(label);return b}
+function card(h){const b=document.createElement('button');b.className='hero'+(selected===h.id?' selected':'');b.style.setProperty('--f',h.c);b.draggable=!matchMedia('(pointer:coarse)').matches;b.ondragstart=e=>e.dataTransfer.setData('text/plain',h.id);b.onclick=e=>{e.stopPropagation();selected=selected===h.id?null:h.id;render()};const url=window.portraitUrls[h.id];if(url){const im=document.createElement('img');im.alt=h.name;im.referrerPolicy='no-referrer';im.onerror=()=>{im.title='CDN image failed to load';};im.src=url;b.append(im)}const label=document.createElement('span');label.textContent=h.name;b.append(label);return b}
 try{const filter=localStorage.getItem('altered-tier-filter');if(filter==='all'||filter==='roc')$('filter').value=filter}catch{}
 function visible(){return heroes.filter(h=>$('filter').value==='all'||!h.extra)}
 function render(){const board=$('board'),pool=$('pool'),quick=$('quick');board.replaceChildren();pool.replaceChildren();quick.replaceChildren();for(const t of state.tiers){const row=document.createElement('div');row.className='tier';const r=document.createElement('button');r.className='rank';r.style.background=t.c;r.textContent=t.name;r.title='Click to rename or move selected hero';r.onclick=()=>{if(selected)return move(selected,t.id);const n=prompt('Tier name',t.name);if(n?.trim()){t.name=n.trim();save();render()}};const z=zone(t.id);visible().filter(h=>state.loc[h.id]===t.id).forEach(h=>z.append(card(h)));row.append(r,z);board.append(row)}for(const [f,c] of groups){const g=document.createElement('div');g.className='group';const title=document.createElement('h3');title.textContent=f;title.style.color=c;const z=zone('pool');visible().filter(h=>h.f===f&&!state.tiers.some(t=>t.id===state.loc[h.id])).forEach(h=>z.append(card(h)));g.append(title,z);if(z.childElementCount)pool.append(g)}$('poolTitle').hidden=false;$('pool').hidden=false;$('poolCount').textContent=visible().filter(h=>!state.tiers.some(t=>t.id===state.loc[h.id])).length+' remaining';if(selected){for(const [label,id] of [...state.tiers.map(t=>[t.name,t.id]),['Unrank','pool']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>move(selected,id);quick.append(b)}}$('status').textContent=visible().filter(h=>state.tiers.some(t=>t.id===state.loc[h.id])).length+' / '+visible().length+' ranked'+(selected?' · '+heroes.find(h=>h.id===selected).name+' selected':'')}
+const tray=$('collapsePool');
+tray.onclick=()=>{const closed=document.querySelector('.workspace').classList.toggle('tray-collapsed');tray.textContent=closed?'‹':'›';tray.setAttribute('aria-expanded',String(!closed));tray.setAttribute('aria-label',closed?'Expand hero tray':'Collapse hero tray')};
 const drop=$('poolDrop');
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
 drop.ondragleave=()=>drop.classList.remove('over');
@@ -75,5 +111,5 @@ function streamer(on){document.body.classList.toggle('streaming',on);$('stream')
 $('stream').onclick=()=>streamer(true);$('exitStream').onclick=()=>streamer(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('streaming'))streamer(false)});
 $('filter').onchange=()=>{selected=null;try{localStorage.setItem('altered-tier-filter',$('filter').value)}catch{}render()};$('add').onclick=()=>{const name=prompt('New tier name');if(name?.trim()){state.tiers.push({id:'t'+Date.now(),name:name.trim(),c:'#b5beca'});save();render()}};$('reset').onclick=()=>{if(confirm('Reset all rankings?')){state.loc={};selected=null;save();render()}};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='altered-tierlist.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('import').onclick=()=>$('upload').click();$('upload').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.tiers)||!s.tiers.length||!s.tiers.every(t=>typeof t.id==='string'&&typeof t.name==='string'&&/^#[0-9a-f]{6}$/i.test(t.c))||!s.loc||typeof s.loc!=='object')throw Error();state={tiers:s.tiers,loc:s.loc};selected=null;save();render()}catch{alert('Invalid tier list file')}e.target.value=''};
-render();$('images').textContent=Object.keys(window.portraitUrls).length+' illustration URLs configured · direct CDN loading (v9).';
+render();$('images').textContent=Object.keys(window.portraitUrls).length+' illustration URLs configured · direct CDN loading (v10).';
 </script></body></html>
