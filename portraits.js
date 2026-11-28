@@ -28,3 +28,7 @@ portraitUrls.Ordis2=url('ALT_CORE_B_OR_02_C');
 // Correct swapped CORE portraits for Subhash and Treyst.
 portraitUrls.Axiom1=url('ALT_CORE_B_AX_03_C');
 portraitUrls.Axiom2=url('ALT_CORE_B_AX_02_C');
+
+// Correct swapped CORE portraits for Afanas and Lindiwe.
+portraitUrls.Yzmir1=url('ALT_CORE_B_YZ_03_C');
+portraitUrls.Yzmir2=url('ALT_CORE_B_YZ_02_C');
