@@ -24,3 +24,7 @@ for(const f of ['Lyra','Muna','Ordis','Yzmir'])portraitUrls[f+5]=url('ALT_FUGUE_
 // Correct swapped CORE portraits for Gulrang and Waru.
 portraitUrls.Ordis1=url('ALT_CORE_B_OR_03_C');
 portraitUrls.Ordis2=url('ALT_CORE_B_OR_02_C');
+
+// Correct swapped CORE portraits for Subhash and Treyst.
+portraitUrls.Axiom1=url('ALT_CORE_B_AX_03_C');
+portraitUrls.Axiom2=url('ALT_CORE_B_AX_02_C');
