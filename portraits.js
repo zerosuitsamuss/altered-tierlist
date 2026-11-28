@@ -18,4 +18,5 @@ async function loadPortraits(heroes){
 
 // Roots of Corruption heroes (EOLE), and the earlier ALIZE hero wave.
 for(const f of ['Bravos','Lyra','Yzmir'])portraitUrls[f+4]=url('ALT_EOLE_B_'+factions[f]+'_105_C');
-// Gray and Zoe are DUSTER heroes? Preserve currently displayed portraits pending visual verification.
+// Neverending Journey heroes use FUGUE, including Zoe and Gray.
+for(const f of ['Lyra','Muna','Ordis','Yzmir'])portraitUrls[f+5]=url('ALT_FUGUE_B_'+factions[f]+'_130_C');
