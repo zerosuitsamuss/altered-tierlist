@@ -20,3 +20,7 @@ async function loadPortraits(heroes){
 for(const f of ['Bravos','Lyra','Yzmir'])portraitUrls[f+4]=url('ALT_EOLE_B_'+factions[f]+'_105_C');
 // Neverending Journey heroes use FUGUE, including Zoe and Gray.
 for(const f of ['Lyra','Muna','Ordis','Yzmir'])portraitUrls[f+5]=url('ALT_FUGUE_B_'+factions[f]+'_130_C');
+
+// Correct swapped CORE portraits for Gulrang and Waru.
+portraitUrls.Ordis1=url('ALT_CORE_B_OR_03_C');
+portraitUrls.Ordis2=url('ALT_CORE_B_OR_02_C');
