@@ -107,7 +107,29 @@ body[data-theme=light] .tool-group{background:#fff;border-color:#b9c5d5}
 body[data-theme=light] .tool-group h2,body[data-theme=light] .tool-controls label{color:#40516c}
 body.streaming .grouped-tools,body.presentation .grouped-tools{display:none!important}
 @media(max-width:899px){.tool-group{padding:7px;flex:1 1 140px}.tool-controls button,.tool-controls select,.tool-controls input{min-height:38px;font-size:12px}.tool-controls label input{max-width:100%;width:145px}.grouped-tools{gap:5px}}
-.set-filter{flex:1 1 270px;min-width:0}.set-filter-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}#setCount{font-size:11px;color:#aab8ca;margin-right:auto}#filter{display:flex;flex-wrap:wrap;gap:4px}#filter label{display:flex;align-items:center;gap:4px;border:1px solid #53647b;border-radius:5px;padding:4px 6px;cursor:pointer;color:inherit;font-size:12px}#filter label:has(input:checked){background:#34475f;border-color:#7893b3}#filter input{accent-color:#7eb9e9;width:15px;height:15px;margin:0;padding:0;min-height:0}body[data-theme=light] #filter label:has(input:checked){background:#dceaf8}body[data-theme=light] #setCount{color:#40516c}</style></head><body><main>
+.set-filter{flex:1 1 270px;min-width:0}.set-filter-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}#setCount{font-size:11px;color:#aab8ca;margin-right:auto}#filter{display:flex;flex-wrap:wrap;gap:4px}#filter label{display:flex;align-items:center;gap:4px;border:1px solid #53647b;border-radius:5px;padding:4px 6px;cursor:pointer;color:inherit;font-size:12px}#filter label:has(input:checked){background:#34475f;border-color:#7893b3}#filter input{accent-color:#7eb9e9;width:15px;height:15px;margin:0;padding:0;min-height:0}body[data-theme=light] #filter label:has(input:checked){background:#dceaf8}body[data-theme=light] #setCount{color:#40516c}
+/* Phone and tablet layout: full-width ranking above the available heroes. */
+@media(max-width:899px){
+ .workspace,body.streaming .workspace,.workspace.tray-collapsed,body.streaming .workspace.tray-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pool-panel{position:static;max-height:none;overflow:visible;padding:8px}
+ .pool-heading{position:static;display:flex;align-items:center;gap:8px}
+ .pool-heading h2,body.streaming #poolTitle{font-size:14px}
+ #poolCount{font-size:12px;margin-left:auto}
+ #collapsePool{display:none}
+ .tray-collapsed #pool,.tray-collapsed #poolDrop,.tray-collapsed #poolTitle,.tray-collapsed #poolCount{display:revert}
+ .pool-panel .zone{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:5px;padding:4px}
+ .pool-panel .hero span{font-size:10px;min-height:28px}
+ .pool-panel .group h3{font-size:13px}
+ .ranking-panel .rank{width:46px}
+ .ranking-panel .hero,.tray-collapsed .ranking-panel .hero{width:calc((100% - 12px)/5);max-width:88px}
+ body[data-size=small] .ranking-panel .hero{width:calc((100% - 15px)/6);max-width:64px}
+ body[data-size=large] .ranking-panel .hero{width:calc((100% - 9px)/4);max-width:110px}
+ .ranking-panel .tier{min-height:102px}
+ .ranking-panel .hero span{font-size:9px}
+ #poolDrop{font-size:12px;padding:10px}
+ #quick:not(:empty){max-height:35dvh}
+}
+</style></head><body><main>
 <h1 class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="9" fill="#24374f"/><path d="M8 11h7v7H8zm0 12h7v7H8z" fill="#f3b66b"/><path d="M18 11h16v7H18zm0 12h16v7H18z" fill="#8fc8e7"/></svg><span>Altered Hero Tier List</span></h1><p>Altered Fan Content · Drag a hero or select one and choose a tier.</p>
 <div class="toolbar grouped-tools">
 <section class="tool-group" aria-labelledby="groupRank"><h2 id="groupRank">Ranking</h2><div class="tool-controls"><button id="editTiers">Edit tiers</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset ranking</button></div></section>
@@ -206,5 +228,5 @@ $('pngNick').oninput=updatePngPreview;$('pngTitle').oninput=()=>{customPngTitle=
 $('pngResetTitle').onclick=()=>{customPngTitle=false;updatePngPreview()};
 $('pngCancel').onclick=()=>$('pngDialog').close();
 $('pngDownload').onclick=()=>{const name=$('pngNick').value.trim(),title=$('pngTitle').value.trim()||suggestedPngTitle();if(name!==(state.author||''))change(()=>{state.author=name});$('pngDialog').close();exportPNG(title)};
-render();$('images').textContent=Object.keys(window.portraitUrls).length+' illustration URLs configured · direct CDN loading (v12.3).';
+render();$('images').textContent=Object.keys(window.portraitUrls).length+' illustration URLs configured · direct CDN loading (v12.4).';
 </script></body></html>
