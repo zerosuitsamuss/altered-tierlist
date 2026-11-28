@@ -15,3 +15,7 @@ async function loadPortraits(heroes){
  const checks=await Promise.all(heroes.map(h=>new Promise(resolve=>{const src=portraitUrls[h.id];if(!src)return resolve(false);const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>{delete portraitUrls[h.id];resolve(false)};im.src=src;})));
  return checks.filter(Boolean).length;
 }
+
+// Roots of Corruption heroes (EOLE), and the earlier ALIZE hero wave.
+for(const f of ['Bravos','Lyra','Yzmir'])portraitUrls[f+4]=url('ALT_EOLE_B_'+factions[f]+'_105_C');
+// Gray and Zoe are DUSTER heroes? Preserve currently displayed portraits pending visual verification.
